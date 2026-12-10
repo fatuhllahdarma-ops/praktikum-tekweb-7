@@ -1,0 +1,99 @@
+:root {
+  --bg-dark: #03060f;
+  --card-bg: #0f131d;
+  --card-bg-light: #161c2b;
+  --cyan: #38bdf8;
+  --cyan-glow: rgba(56, 189, 248, 0.45);
+  --cyan-soft: rgba(56, 189, 248, 0.14);
+  --text-main: #f8fafc;
+  --text-dim: #94a3b8;
+  --border-line: rgba(148, 163, 184, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Lapisan Gelombang Cahaya Biru */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -35%;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(48px);
+  will-change: transform;
+}
+
+/* Gelombang Utama (Menyapu diagonal) */
+body::before {
+  background:
+    radial-gradient(
+      ellipse 42% 18% at 30% 35%,
+      rgba(56, 189, 248, 0.55) 0%,
+      rgba(37, 99, 235, 0.28) 45%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 45% 20% at 72% 65%,
+      rgba(59, 130, 246, 0.52) 0%,
+      rgba(29, 78, 216, 0.24) 48%,
+      transparent 76%
+    );
+  animation: waveFlowPrimary 9s ease-in-out infinite alternate;
+}
+
+/* Gelombang Kedua (Berlawanan arah) */
+body::after {
+  background:
+    radial-gradient(
+      ellipse 38% 16% at 68% 28%,
+      rgba(96, 165, 250, 0.48) 0%,
+      rgba(30, 58, 138, 0.25) 50%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 44% 18% at 28% 72%,
+      rgba(14, 165, 233, 0.44) 0%,
+      rgba(23, 37, 84, 0.25) 52%,
+      transparent 78%
+    );
+  animation: waveFlowSecondary 12s ease-in-out infinite alternate;
+}
+
+@keyframes waveFlowPrimary {
+  0% {
+    transform: translate3d(-16%, -10%, 0) rotate(-12deg) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 8%, 0) rotate(2deg) scale(1.12);
+  }
+  100% {
+    transform: translate3d(18%, -8%, 0) rotate(14deg) scale(1.04);
+  }
+}
+
+@keyframes waveFlowSecondary {
+  0% {
+    transform: translate3d(16%, 10%, 0) rotate(12deg) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-8%, -10%, 0) rotate(-3deg) scale(0.96);
+  }
+  100% {
+    transform: translate3d(-18%, 8%, 0) rotate(-14deg) scale(1.1);
+  }
+}
